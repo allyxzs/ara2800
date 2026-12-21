@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARA 2800 · Historian · Civilizations</title><meta name="description" content="Cities, writing and laws: how societies learned to live together.">
+<style>
+:root{--c:#92400e;--soft:#fef3c7}*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--soft);color:#1c1917}
+header{background:var(--c);color:#fff;padding:1.2rem}header h1{margin:.2rem 0;font-size:1.5rem}.icon{font-size:2.2rem}
+main{max-width:960px;margin:auto;padding:1rem;display:grid;gap:1rem}section{background:#fff;border-radius:14px;padding:1rem;box-shadow:0 2px 8px #0002}
+button,select,input,textarea{font:inherit;padding:.45rem .6rem;border-radius:8px;border:1px solid #a8a29e}button{background:var(--c);color:#fff;border:0;cursor:pointer;margin:.15rem}
+button.ghost{background:#fff;color:var(--c);border:1px solid var(--c)}button.done{opacity:.45}
+.card{border:1px solid #e7e5e4;border-radius:10px;padding:.7rem;margin:.5rem 0}label{display:block;margin:.4rem 0}
+textarea{width:100%;min-height:90px}footer{text-align:center;padding:1rem;color:#57534e}
+.layout1 section{border-left:6px solid var(--c)}.layout2 section{border-top:6px solid var(--c)}
+.layout3 main{max-width:760px}.layout3 section{border-radius:4px}.layout4 section{border:2px dashed var(--c)}
+.tl{border-left:4px solid var(--c);margin-left:.6rem;padding-left:1rem}.tl div{margin:.6rem 0}
+</style></head><body class="layout0">
+<header><div class="icon">🏛️</div><h1 id="h1"></h1><p id="tag"></p>
+<label>🌐 <select id="lang"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option></select></label></header>
+<main>
+<section><h2 id="toolH"></h2><div id="tool" data-tool="civilizations"></div></section>
+<section><h2 id="factsH"></h2><input id="q" type="search" style="width:100%"><div id="facts"></div></section>
+<section><h2 id="quizH"></h2><div id="quiz"></div><button id="check"></button> <strong id="score"></strong><div id="feedback"></div></section>
+<section><h2 id="notesH"></h2><textarea id="notes"></textarea><p id="saveNote"></p></section>
+</main><footer>ARA 2800 · <a href="https://allyxzs.github.io/ara2899/" id="home"></a></footer>
+<script>
+const D={"num": 2800, "role": 0, "theme": "civilizations", "kind": "timeline", "content": {"facts": [{"en": "Writing appeared independently in several places, including Mesopotamia, Egypt, China and Mesoamerica.", "es": "La escritura surgió de forma independiente en varios lugares, entre ellos Mesopotamia, Egipto, China y Mesoamérica.", "pt": "A escrita surgiu de forma independente em vários lugares, incluindo Mesopotâmia, Egito, China e Mesoamérica."}, {"en": "Early civilizations often grew near rivers, which provided water, fertile soil and transport.", "es": "Las primeras civilizaciones solían crecer cerca de ríos, que proporcionaban agua, suelo fértil y transporte.", "pt": "As primeiras civilizações costumavam crescer perto de rios, que forneciam água, solo fértil e transporte."}, {"en": "The Sumerians wrote in cuneiform, pressing wedge-shaped marks into clay tablets.", "es": "Los sumerios escribían en cuneiforme, presionando marcas en forma de cuña en tablillas de arcilla.", "pt": "Os sumérios escreviam em cuneiforme, pressionando marcas em forma de cunha em tabuinhas de argila."}, {"en": "Ancient Egyptian hieroglyphs combined pictures that could represent sounds, words or ideas.", "es": "Los jeroglíficos del antiguo Egipto combinaban dibujos que podían representar sonidos, palabras o ideas.", "pt": "Os hieróglifos do Egito antigo combinavam desenhos que podiam representar sons, palavras ou ideias."}, {"en": "Cities of the Indus Valley, such as Mohenjo-daro, had planned streets and drainage systems about 4,500 years ago.", "es": "Ciudades del valle del Indo, como Mohenjo-daro, tenían calles planificadas y sistemas de drenaje hace unos 4.500 años.", "pt": "Cidades do Vale do Indo, como Mohenjo-daro, tinham ruas planejadas e sistemas de drenagem há cerca de 4.500 anos."}, {"en": "Trade connected distant civilizations and carried not only goods, but also technologies, stories and beliefs.", "es": "El comercio conectaba civilizaciones distantes y transportaba no solo mercancías, sino también tecnologías, historias y creencias.", "pt": "O comércio conectava civilizações distantes e transportava não só mercadorias, mas também tecnologias, histórias e crenças."}], "items": [{"detail": {"en": "City-states in southern Mesopotamia developed cuneiform writing about this time.", "es": "Las ciudades-estado del sur de Mesopotamia desarrollaron la escritura cuneiforme hacia esta época.", "pt": "Cidades-Estado no sul da Mesopotâmia desenvolveram a escrita cuneiforme por volta dessa época."}, "name": {"en": "Sumer", "es": "Sumeria", "pt": "Suméria"}, "year": -3500}, {"detail": {"en": "Upper and Lower Egypt were united under one ruler about this time, beginning the pharaonic state.", "es": "El Alto y el Bajo Egipto se unieron bajo un solo gobernante hacia esta época, dando inicio al Estado faraónico.", "pt": "O Alto e o Baixo Egito foram unidos sob um só governante por volta dessa época, dando início ao Estado faraônico."}, "name": {"en": "Ancient Egypt", "es": "Antiguo Egipto", "pt": "Egito antigo"}, "year": -3100}, {"detail": {"en": "Large planned cities such as Mohenjo-daro and Harappa flourished in present-day Pakistan and India.", "es": "Grandes ciudades planificadas, como Mohenjo-daro y Harappa, florecieron en el actual Pakistán y la India.", "pt": "Grandes cidades planejadas, como Mohenjo-daro e Harappa, floresceram no atual Paquistão e na Índia."}, "name": {"en": "Indus Valley civilization", "es": "Civilización del valle del Indo", "pt": "Civilização do Vale do Indo"}, "year": -2600}, {"detail": {"en": "The Shang dynasty ruled parts of northern China and left early Chinese writing on oracle bones and bronze.", "es": "La dinastía Shang gobernó partes del norte de China y dejó escritura china antigua en huesos oraculares y bronce.", "pt": "A dinastia Shang governou partes do norte da China e deixou escrita chinesa antiga em ossos oraculares e bronze."}, "name": {"en": "Shang China", "es": "China Shang", "pt": "China Shang"}, "year": -1600}, {"detail": {"en": "Tradition dates the founding of Rome to about 753 BC; the city later grew into a republic and an empire.", "es": "La tradición data la fundación de Roma hacia el 753 a. C.; la ciudad se convirtió después en república e imperio.", "pt": "A tradição data a fundação de Roma de cerca de 753 a.C.; a cidade depois se tornou uma república e um império."}, "name": {"en": "Founding of Rome", "es": "Fundación de Roma", "pt": "Fundação de Roma"}, "year": -753}, {"detail": {"en": "Greek city-states such as Athens and Sparta shaped philosophy, theatre, democracy and the Olympic tradition.", "es": "Ciudades-estado griegas como Atenas y Esparta moldearon la filosofía, el teatro, la democracia y la tradición olímpica.", "pt": "Cidades-Estado gregas como Atenas e Esparta moldaram a filosofia, o teatro, a democracia e a tradição olímpica."}, "name": {"en": "Classical Greece", "es": "Grecia clásica", "pt": "Grécia clássica"}, "year": -500}], "name": {"en": "Civilizations", "es": "Civilizaciones", "pt": "Civilizações"}, "quiz": [{"answer": 0, "options": [{"en": "Cuneiform", "es": "Cuneiforme", "pt": "Cuneiforme"}, {"en": "Hieroglyphs", "es": "Jeroglíficos", "pt": "Hieróglifos"}, {"en": "The Latin alphabet", "es": "El alfabeto latino", "pt": "O alfabeto latino"}], "q": {"en": "Which writing system used wedge-shaped marks on clay?", "es": "¿Qué sistema de escritura usaba marcas en forma de cuña en arcilla?", "pt": "Qual sistema de escrita usava marcas em forma de cunha na argila?"}}, {"answer": 1, "options": [{"en": "Rivers blocked all trade", "es": "Los ríos bloqueaban todo el comercio", "pt": "Os rios bloqueavam todo o comércio"}, {"en": "For water, fertile soil and transport", "es": "Por agua, suelo fértil y transporte", "pt": "Por água, solo fértil e transporte"}, {"en": "Because mountains had no stone", "es": "Porque las montañas no tenían piedra", "pt": "Porque as montanhas não tinham pedra"}], "q": {"en": "Why did many early civilizations settle near rivers?", "es": "¿Por qué muchas civilizaciones antiguas se establecieron cerca de ríos?", "pt": "Por que muitas civilizações antigas se estabeleceram perto de rios?"}}, {"answer": 2, "options": [{"en": "Ancient Greece", "es": "Antigua Grecia", "pt": "Grécia antiga"}, {"en": "The Maya", "es": "Los mayas", "pt": "Os maias"}, {"en": "The Indus Valley", "es": "Valle del Indo", "pt": "Vale do Indo"}], "q": {"en": "Mohenjo-daro belonged to which civilization?", "es": "¿A qué civilización pertenecía Mohenjo-daro?", "pt": "Mohenjo-daro pertencia a qual civilização?"}}], "tagline": {"en": "Cities, writing and laws: how societies learned to live together.", "es": "Ciudades, escritura y leyes: cómo las sociedades aprendieron a vivir juntas.", "pt": "Cidades, escrita e leis: como as sociedades aprenderam a viver juntas."}, "terms": [{"def": {"en": "An independent city that governs itself and the land around it.", "es": "Una ciudad independiente que se gobierna a sí misma y a las tierras que la rodean.", "pt": "Uma cidade independente que governa a si mesma e as terras ao seu redor."}, "term": {"en": "City-state", "es": "Ciudad-estado", "pt": "Cidade-Estado"}}, {"def": {"en": "A sequence of rulers from the same family.", "es": "Una secuencia de gobernantes de la misma familia.", "pt": "Uma sequência de governantes da mesma família."}, "term": {"en": "Dynasty", "es": "Dinastía", "pt": "Dinastia"}}, {"def": {"en": "Bringing water to fields through channels or other systems to help crops grow.", "es": "Llevar agua a los campos mediante canales u otros sistemas para ayudar a crecer los cultivos.", "pt": "Levar água aos campos por canais ou outros sistemas para ajudar as plantações a crescer."}, "term": {"en": "Irrigation", "es": "Riego", "pt": "Irrigação"}}, {"def": {"en": "An object made or used by people in the past, studied as evidence of their lives.", "es": "Un objeto hecho o usado por personas en el pasado, estudiado como evidencia de sus vidas.", "pt": "Um objeto feito ou usado por pessoas no passado, estudado como evidência de suas vidas."}, "term": {"en": "Artifact", "es": "Artefacto", "pt": "Artefato"}}]}, "str": {"en": {"facts": "History facts", "search": "Search facts…", "quiz": "Quiz", "score": "Score", "check": "Check answers", "tool": "Theme tool", "notes": "My notes", "fav": "Favorite", "save": "Saved locally in your browser.", "correct": "Correct!", "wrong": "Not quite.", "home": "Catalog hub", "timeline": "Timeline", "bce": "BCE", "ce": "CE", "clickOrder": "Click the entries from oldest to newest.", "reset": "Reset", "wellDone": "Perfect order!", "tryAgain": "Not yet — keep going.", "yearsBetween": "Years between the two selected entries:", "pickTwo": "Pick two entries", "add": "Add", "title": "Title", "year": "Year", "detail": "Detail", "records": "My records", "remove": "Remove", "plan": "My plan", "generate": "Generate", "result": "Result", "checklist": "Checklist", "layers": "Layers, youngest first — click in that order:", "distance": "Distance (km)", "speed": "Speed (km/day)", "days": "Estimated days:", "scaleCm": "Map distance (cm)", "scaleRatio": "Scale 1 :", "realKm": "Real distance (km):", "base": "Base side (m)", "height": "Height (m)", "volume": "Volume (m³):", "slope": "Slope angle (°):", "person": "Person", "parent": "Parent / ancestor", "tradition": "Tradition", "when": "When / occasion", "coin": "Coin / piece", "origin": "Origin", "story": "Story seed", "transcribe": "Copy the term exactly:", "verify": "Verify", "exact": "Exact copy!", "differs": "Different — compare letter by letter."}, "pt": {"facts": "Fatos históricos", "search": "Buscar fatos…", "quiz": "Quiz", "score": "Pontos", "check": "Conferir respostas", "tool": "Ferramenta do tema", "notes": "Minhas notas", "fav": "Favorito", "save": "Salvo localmente no seu navegador.", "correct": "Correto!", "wrong": "Não foi dessa vez.", "home": "Hub catálogo", "timeline": "Linha do tempo", "bce": "a.C.", "ce": "d.C.", "clickOrder": "Clique nas entradas da mais antiga para a mais recente.", "reset": "Reiniciar", "wellDone": "Ordem perfeita!", "tryAgain": "Ainda não — continue.", "yearsBetween": "Anos entre as duas entradas selecionadas:", "pickTwo": "Escolha duas entradas", "add": "Adicionar", "title": "Título", "year": "Ano", "detail": "Detalhe", "records": "Meus registros", "remove": "Remover", "plan": "Meu plano", "generate": "Gerar", "result": "Resultado", "checklist": "Checklist", "layers": "Camadas, da mais recente para a mais antiga — clique nessa ordem:", "distance": "Distância (km)", "speed": "Velocidade (km/dia)", "days": "Dias estimados:", "scaleCm": "Distância no mapa (cm)", "scaleRatio": "Escala 1 :", "realKm": "Distância real (km):", "base": "Lado da base (m)", "height": "Altura (m)", "volume": "Volume (m³):", "slope": "Ângulo de inclinação (°):", "person": "Pessoa", "parent": "Pai/mãe ou ancestral", "tradition": "Tradição", "when": "Quando / ocasião", "coin": "Moeda / peça", "origin": "Origem", "story": "Semente de história", "transcribe": "Copie o termo exatamente:", "verify": "Verificar", "exact": "Cópia exata!", "differs": "Diferente — compare letra a letra."}, "es": {"facts": "Datos históricos", "search": "Buscar datos…", "quiz": "Cuestionario", "score": "Puntos", "check": "Revisar respuestas", "tool": "Herramienta del tema", "notes": "Mis notas", "fav": "Favorito", "save": "Guardado localmente en tu navegador.", "correct": "¡Correcto!", "wrong": "No es esa.", "home": "Hub catálogo", "timeline": "Línea de tiempo", "bce": "a. C.", "ce": "d. C.", "clickOrder": "Haz clic en las entradas de la más antigua a la más reciente.", "reset": "Reiniciar", "wellDone": "¡Orden perfecto!", "tryAgain": "Todavía no — sigue.", "yearsBetween": "Años entre las dos entradas elegidas:", "pickTwo": "Elige dos entradas", "add": "Añadir", "title": "Título", "year": "Año", "detail": "Detalle", "records": "Mis registros", "remove": "Quitar", "plan": "Mi plan", "generate": "Generar", "result": "Resultado", "checklist": "Lista", "layers": "Capas, de la más reciente a la más antigua — haz clic en ese orden:", "distance": "Distancia (km)", "speed": "Velocidad (km/día)", "days": "Días estimados:", "scaleCm": "Distancia en el mapa (cm)", "scaleRatio": "Escala 1 :", "realKm": "Distancia real (km):", "base": "Lado de la base (m)", "height": "Altura (m)", "volume": "Volumen (m³):", "slope": "Ángulo de inclinación (°):", "person": "Persona", "parent": "Padre/madre o ancestro", "tradition": "Tradición", "when": "Cuándo / ocasión", "coin": "Moneda / pieza", "origin": "Origen", "story": "Semilla de historia", "transcribe": "Copia el término exactamente:", "verify": "Verificar", "exact": "¡Copia exacta!", "differs": "Diferente — compara letra a letra."}}, "toolTitle": {"en": "Civilization timeline", "pt": "Linha do tempo das civilizações", "es": "Línea de tiempo de civilizaciones"}, "roleNames": {"en": "Historian", "pt": "Historiador", "es": "Historiador"}};
+const NS='ara2800:';
+let lang=localStorage.getItem(NS+'lang')||'en';
+const $=id=>document.getElementById(id);
+const S=()=>D.str[lang], C=()=>D.content;
+const fmtY=y=>y<0?Math.abs(y)+' '+S().bce:y+' '+S().ce;
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function timelineHTML(){return '<div class="tl">'+[...C().items].sort((a,b)=>a.year-b.year).map(i=>`<div><strong>${fmtY(i.year)}</strong> — ${escH(i.name[lang])}<br><small>${escH(i.detail[lang])}</small></div>`).join('')+'</div>'}
+function tool(){
+ const el=$('tool'), k=D.kind;
+ if(k==='timeline'){
+  const order=[...C().items.keys()].sort((a,b)=>C().items[a].year-C().items[b].year);
+  let picked=[];
+  el.innerHTML=`<p>${S().clickOrder}</p><div id="btns"></div><p id="msg"></p><button id="rst" class="ghost">${S().reset}</button>
+  <h3>${S().timeline}</h3>${timelineHTML()}
+  <h3>${S().pickTwo}</h3><select id="a">${C().items.map((i,x)=>`<option value="${x}">${escH(i.name[lang])} (${fmtY(i.year)})</option>`).join('')}</select>
+  <select id="b">${C().items.map((i,x)=>`<option value="${x}">${escH(i.name[lang])} (${fmtY(i.year)})</option>`).join('')}</select>
+  <p id="diff"></p>`;
+  const shuffled=[...C().items.keys()].sort(()=>0.5-Math.random());
+  const draw=()=>{$('btns').innerHTML=shuffled.map(x=>`<button data-x="${x}" class="${picked.includes(x)?'done':''}">${escH(C().items[x].name[lang])}</button>`).join('');
+   $('btns').querySelectorAll('button').forEach(b=>b.onclick=()=>{const x=+b.dataset.x;if(picked.includes(x))return;picked.push(x);
+    $('msg').textContent=picked.length<order.length?S().tryAgain:(JSON.stringify(picked)===JSON.stringify(order)?S().wellDone:S().tryAgain);draw()})};
+  draw();$('rst').onclick=()=>{picked=[];$('msg').textContent='';draw()};
+  const upd=()=>{$('diff').textContent=S().yearsBetween+' '+Math.abs(C().items[$('a').value].year-C().items[$('b').value].year)};
+  $('a').onchange=upd;$('b').onchange=upd;$('b').selectedIndex=C().items.length-1;upd();
+ }
+ else if(k==='plan'){
+  const done=JSON.parse(localStorage.getItem(NS+'plan')||'[]');
+  el.innerHTML=`<label>${S().title} <select id="sel">${C().items.map((i,x)=>`<option value="${x}">${escH(i.name[lang])} (${fmtY(i.year)})</option>`).join('')}</select></label>
+  <div class="card" id="selInfo"></div><h3>${S().checklist}</h3>`+
+  C().terms.map((t,x)=>`<label><input type="checkbox" class="ck" value="${x}" ${done.includes(x)?'checked':''}> <strong>${escH(t.term[lang])}</strong> — ${escH(t.def[lang])}</label>`).join('')+
+  `<button id="gen">${S().generate}</button><div class="card" id="out"></div>`;
+  const info=()=>{const i=C().items[$('sel').value];$('selInfo').innerHTML=`<strong>${escH(i.name[lang])}</strong> (${fmtY(i.year)})<br>${escH(i.detail[lang])}`};
+  $('sel').onchange=info;info();
+  el.querySelectorAll('.ck').forEach(x=>x.onchange=()=>localStorage.setItem(NS+'plan',JSON.stringify([...el.querySelectorAll('.ck:checked')].map(y=>+y.value))));
+  $('gen').onclick=()=>{const i=C().items[$('sel').value];const steps=[...el.querySelectorAll('.ck:checked')].map(y=>C().terms[y.value].term[lang]);
+   $('out').textContent=S().plan+': '+i.name[lang]+' ('+fmtY(i.year)+') — '+steps.join(' → ')};
+ }
+ else if(k==='log'){
+  el.innerHTML=`<label>${S().title} <input id="t1"></label><label>${S().year} <input id="t2" type="number"></label>
+  <label>${S().detail} <input id="t3"></label><button id="add">${S().add}</button><h3>${S().records}</h3><ul id="list"></ul>
+  <h3>${S().timeline}</h3>${timelineHTML()}`;
+  const draw=()=>{const a=JSON.parse(localStorage.getItem(NS+'log')||'[]');
+   $('list').innerHTML=a.map((r,x)=>`<li><strong>${escH(r.t)}</strong> ${r.y?fmtY(+r.y):''} — ${escH(r.d)} <button data-rm="${x}" class="ghost">${S().remove}</button></li>`).join('');
+   $('list').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{a.splice(+b.dataset.rm,1);localStorage.setItem(NS+'log',JSON.stringify(a));draw()})};
+  $('add').onclick=()=>{if(!$('t1').value.trim())return;const a=JSON.parse(localStorage.getItem(NS+'log')||'[]');
+   a.push({t:$('t1').value,y:$('t2').value,d:$('t3').value});localStorage.setItem(NS+'log',JSON.stringify(a));$('t1').value=$('t2').value=$('t3').value='';draw()};
+  draw();
+ }
+ else if(k==='scale'){
+  el.innerHTML=`<label>${S().scaleCm} <input id="cm" type="number" value="5" min="0" step="0.1"></label>
+  <label>${S().scaleRatio} <input id="ratio" type="number" value="1000000" min="1"></label><p id="out"></p>
+  <h3>${S().timeline}</h3>${timelineHTML()}`;
+  const upd=()=>{$('out').textContent=S().realKm+' '+(($('cm').value*$('ratio').value)/100000).toLocaleString()};
+  $('cm').oninput=upd;$('ratio').oninput=upd;upd();
+ }
+ else if(k==='geometry'){
+  el.innerHTML=`<label>${S().base} <input id="base" type="number" value="230" min="1"></label>
+  <label>${S().height} <input id="h" type="number" value="147" min="1"></label><p id="out"></p>
+  <h3>${S().timeline}</h3>${timelineHTML()}`;
+  const upd=()=>{const b=+$('base').value,h=+$('h').value;const vol=(b*b*h/3).toLocaleString(undefined,{maximumFractionDigits:0});
+   const ang=(Math.atan(h/(b/2))*180/Math.PI).toFixed(1);$('out').textContent=S().volume+' '+vol+' · '+S().slope+' '+ang};
+  $('base').oninput=upd;$('h').oninput=upd;upd();
+ }
+ else if(k==='voyage'){
+  el.innerHTML=`<label>${S().distance} <input id="dist" type="number" value="6000" min="0"></label>
+  <label>${S().speed} <input id="spd" type="number" value="150" min="1"></label><p id="out"></p>
+  <h3>${S().timeline}</h3>${timelineHTML()}`;
+  const upd=()=>{$('out').textContent=S().days+' '+Math.ceil($('dist').value/Math.max(1,$('spd').value))};
+  $('dist').oninput=upd;$('spd').oninput=upd;upd();
+ }
+ else if(k==='transcribe'){
+  const t=C().terms[Math.floor(Math.random()*C().terms.length)];
+  el.innerHTML=`<p>${S().transcribe}</p><div class="card"><strong id="target">${escH(t.term[lang])}</strong><br><small>${escH(t.def[lang])}</small></div>
+  <input id="inp" style="width:100%"><button id="ver">${S().verify}</button><p id="out"></p><h3>${S().timeline}</h3>${timelineHTML()}`;
+  $('ver').onclick=()=>{$('out').textContent=$('inp').value.trim()===t.term[lang]?S().exact:S().differs};
+ }
+ else if(k==='strata'){
+  const layers=[...C().items].sort((a,b)=>b.year-a.year);let picked=[];
+  el.innerHTML=`<p>${S().layers}</p><div id="btns"></div><p id="msg"></p><button id="rst" class="ghost">${S().reset}</button><h3>${S().timeline}</h3>${timelineHTML()}`;
+  const shuffled=[...layers].sort(()=>0.5-Math.random());
+  const draw=()=>{$('btns').innerHTML=shuffled.map(i=>`<button data-n="${escH(i.name.en)}" class="${picked.includes(i.name.en)?'done':''}">${escH(i.name[lang])}</button>`).join('');
+   $('btns').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(picked.includes(b.dataset.n))return;picked.push(b.dataset.n);
+    const ok=JSON.stringify(picked)===JSON.stringify(layers.slice(0,picked.length).map(i=>i.name.en));
+    $('msg').textContent=picked.length===layers.length&&ok?S().wellDone:S().tryAgain;draw()})};
+  draw();$('rst').onclick=()=>{picked=[];$('msg').textContent='';draw()};
+ }
+ else if(k==='story'){
+  el.innerHTML=`<label>${S().title} <select id="sel">${C().items.map((i,x)=>`<option value="${x}">${escH(i.name[lang])}</option>`).join('')}</select></label>
+  <button id="gen">${S().generate}</button><div class="card" id="out"></div>`;
+  $('gen').onclick=()=>{const i=C().items[$('sel').value];const t=C().terms[Math.floor(Math.random()*C().terms.length)];
+   const f=C().facts[Math.floor(Math.random()*C().facts.length)][lang];
+   $('out').textContent=S().story+': '+i.name[lang]+' ('+fmtY(i.year)+'). '+i.detail[lang]+' '+t.term[lang]+': '+t.def[lang]+' '+f};
+ }
+}
+function render(){
+ document.documentElement.lang=lang==='pt'?'pt-BR':lang;$('lang').value=lang;
+ $('h1').textContent=`ARA ${D.num} · ${D.roleNames[lang]} · ${C().name[lang]}`;$('tag').textContent=C().tagline[lang];
+ $('toolH').textContent=S().tool+': '+D.toolTitle[lang];$('factsH').textContent=S().facts;$('q').placeholder=S().search;
+ $('quizH').textContent=S().quiz;$('check').textContent=S().check;$('notesH').textContent=S().notes;$('saveNote').textContent=S().save;$('home').textContent=S().home;
+ const favs=JSON.parse(localStorage.getItem(NS+'favs')||'[]');
+ const drawFacts=()=>{const q=$('q').value.toLowerCase();$('facts').innerHTML=C().facts.map((f,i)=>({f,i})).filter(x=>x.f[lang].toLowerCase().includes(q)).map(x=>`<div class="card">${escH(x.f[lang])} <button data-fav="${x.i}">${favs.includes(x.i)?'★':'☆'} ${S().fav}</button></div>`).join('');
+  $('facts').querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{const i=+b.dataset.fav;const a=JSON.parse(localStorage.getItem(NS+'favs')||'[]');const j=a.indexOf(i);j<0?a.push(i):a.splice(j,1);localStorage.setItem(NS+'favs',JSON.stringify(a));render()})};
+ $('q').oninput=drawFacts;drawFacts();
+ $('quiz').innerHTML=C().quiz.map((qq,i)=>`<div class="card"><p>${escH(qq.q[lang])}</p>${qq.options.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${escH(o[lang])}</label>`).join('')}</div>`).join('');
+ $('score').textContent=S().score+': '+(localStorage.getItem(NS+'score')||'0');
+ tool();
+}
+$('check').onclick=()=>{let sc=0;const fb=C().quiz.map((qq,i)=>{const sel=document.querySelector(`input[name=q${i}]:checked`);const ok=sel&&+sel.value===qq.answer;if(ok)sc++;return (i+1)+'. '+(ok?S().correct:S().wrong)});localStorage.setItem(NS+'score',sc);$('score').textContent=S().score+': '+sc+'/3';$('feedback').innerHTML=fb.join('<br>')};
+$('lang').onchange=e=>{lang=e.target.value;localStorage.setItem(NS+'lang',lang);render()};
+$('notes').value=localStorage.getItem(NS+'notes')||'';$('notes').oninput=e=>localStorage.setItem(NS+'notes',e.target.value);
+render();
+</script></body></html>
