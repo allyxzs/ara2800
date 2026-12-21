@@ -1,0 +1,26 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node (tests only; the agent itself has no build step)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Local data and exports
+*.local.json
+exports/
+backups/
+
+# Logs and temporary files
+*.log
+*.tmp
+.cache/
